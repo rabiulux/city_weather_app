@@ -39,7 +39,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
 
     try{
       final getGeoData = await ApiService.geoLocation(city);
-      final url = Uri.parse("https://api.open-meteo.com/v1/forecast?latitude=${getGeoData.lat}&longitude=${getGeoData.lon}&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&hourly=temperature_2m,weather_code,wind_speed_10m&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto");
 
       final res = await http.get(url);
       // print ("weather: ${res.body}");
